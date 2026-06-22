@@ -19,10 +19,6 @@ features = [
     "occupation",
     "hours_per_week"
 ]
-
-
-
-
 X = df[features]
 y = df["income"]
 
@@ -30,18 +26,8 @@ cat_cols = X.select_dtypes(include=["object", "string"]).columns
 num_cols = X.select_dtypes(exclude="object").columns
 
 preprocessor = ColumnTransformer(
-    transformers=[
-        (
-            "cat",
-            OneHotEncoder(handle_unknown="ignore"),
-            cat_cols
-        ),
-        (
-            "num",
-            "passthrough",
-            num_cols
-        )
-    ]
+    transformers=[("cat", OneHotEncoder(handle_unknown="ignore"), cat_cols),
+        ("num", "passthrough", num_cols)]
 )
 
 pipeline = Pipeline([

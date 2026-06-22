@@ -15,11 +15,9 @@ def health():
 
 @app.post("/predict")
 def predict(request: AdultRequest):
-
     prediction = predict_income(
         request.model_dump()
     )
-
     return {
         "prediction": prediction
     }
